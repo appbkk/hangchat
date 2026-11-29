@@ -13,9 +13,9 @@
   // User 2-25: ใส่ EXEC_URL เมื่อพร้อมใช้งาน; หากว่างจะแสดงข้อความแจ้งให้กำหนดค่า
   const USER_PAGES = Object.freeze({
     '1': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbycPtxfGw5DVm5Q6zh6SnV8Nh00y4H4ZB2n6dFDJ-ZM44PfWilSaWQjLzNpKgEJD6Riww/exec',
+      SEO_TITLE: 'ศกร.ระดับตำบลปงยางคก',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลปงยางคก'
     }),
     '2': Object.freeze({
       EXEC_URL: '',
