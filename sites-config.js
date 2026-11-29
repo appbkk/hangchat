@@ -126,11 +126,11 @@
     }),
     "mueangyao": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศกร.ระดับตำบลเมืองยาว",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
-      CACHE_PREFIX: ""
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwC-0gHj3_QDirqUI_T62t7bjFmZCzsqnyW-4O5gUfJfVcRGXjdLrxi6V-dP53SiQCM/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbyMMYwEuxpZ8YGrsgVd_OjweSpMTGjhsQh-enD6P40w_Og9meNe3HTM5deiCnQ76UO9eA/exec",
+      CACHE_PREFIX: "LP360:TAMBOL:mueangyao:"
     }),
     "special13": Object.freeze({
       SITE_TYPE: 'TAMBOL',
