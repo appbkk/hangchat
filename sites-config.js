@@ -65,11 +65,11 @@
     }),
     "pongyangkhok": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศกร.ระดับตำบลปงยางคก",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwavmmMAssNJFeGZaIo2jpRi9DOoIPxQ2UZCeFwY7AoH47AU3ExlfGcfL081bfAHXtSqQ/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbycPtxfGw5DVm5Q6zh6SnV8Nh00y4H4ZB2n6dFDJ-ZM44PfWilSaWQjLzNpKgEJD6Riww/exec",
-      CACHE_PREFIX: ""
+      CACHE_PREFIX: "LP360:TAMBOL:pongyangkhok:"
     }),
     "nonglom": Object.freeze({
       SITE_TYPE: 'TAMBOL',
