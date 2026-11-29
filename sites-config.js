@@ -18,9 +18,9 @@
       SEO_DESCRIPTION: ''
     }),
     '2': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbycPtxfGw5DVm5Q6zh6SnV8Nh00y4H4ZB2n6dFDJ-ZM44PfWilSaWQjLzNpKgEJD6Riww/exec',
+      SEO_TITLE: 'ศกร.ระดับตำบลเมืองยาว',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลเมืองยาว'
     }),
     '3': Object.freeze({
       EXEC_URL: '',
