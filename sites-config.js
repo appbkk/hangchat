@@ -52,6 +52,11 @@
       SEO_TITLE: '',
       SEO_DESCRIPTION: ''
     }),
+    '9': Object.freeze({
+      EXEC_URL: '',
+      SEO_TITLE: '',
+      SEO_DESCRIPTION: ''
+    }),
   });
 
   const SITES = Object.freeze({
@@ -112,6 +117,14 @@
       CACHE_PREFIX: ""
     }),
     "hangchat": Object.freeze({
+      SITE_TYPE: 'TAMBOL',
+      SEO_TITLE: "",
+      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: ""
+    }),
+    "mueangyao": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
