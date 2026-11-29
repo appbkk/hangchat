@@ -2,7 +2,7 @@
 
 <html lang="th">
 <head>
-  <script src="../sites-config.js?v=20260930-central-2"></script>
+  <script src="../sites-config.js?v=20261129-homefast-2"></script>
   <script src="../site-bootstrap.js?v=20260930-isolation-2"></script>
 
     <script src="app-config.js?v=20260901-central-api-1"></script>
@@ -33,8 +33,10 @@
     (function () {
       var NS = "LP360:LIBRARY:";
       var API = window.APP_CONFIG.API_URL;
-      var cacheKey = NS + 'SITE_FAST:homefast-v15-seo-t3t4-20261004';
-      var heroKey = NS + 'CRITICAL_IMAGE:hero-v1';
+      if (!API) return;
+      var endpointKey = encodeURIComponent(API);
+      var cacheKey = NS + 'SITE_FAST:homefast-v16:' + endpointKey;
+      var heroKey = NS + 'CRITICAL_IMAGE:hero-v2:' + endpointKey;
       var maxAge = 24 * 60 * 60 * 1000;
       var admin = false;
       try { admin = Boolean(sessionStorage.getItem(NS + 'mysiteAdminToken')); } catch (_) {}
@@ -1323,7 +1325,7 @@
 
   <script defer src="button-section.js?v=20260922-ui-cleanup-1"></script>
   <script defer src="book-featured.js?v=20260904-book-admin-1"></script>
-  <script defer src="index-fast.js?v=20261020-news-blur-v1"></script>
+  <script defer src="index-fast.js?v=20261129-homefast-2"></script>
   <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
   <button id="templateSwitcherButton" class="admin-only template-switcher-fixed-button" type="button" aria-haspopup="dialog" aria-controls="templateSwitcherModal"><i class="fa-solid fa-palette" aria-hidden="true"></i>เปลี่ยน Template</button>
 

@@ -8,7 +8,7 @@
   // - deduplicate requests
   // - limit parallel Apps Script reads to avoid cold-start congestion
   // - retry transient read failures until the connection succeeds
-  const HOMEFAST_CACHE_KEY = 'homefast-v15-seo-t3t4-20261004';
+  const HOMEFAST_CACHE_KEY = 'homefast-v16:' + encodeURIComponent(API_URL);
   const HOMEFAST_TTL = 5 * 60 * 1000;
   const HOMEFAST_STALE_TTL = 24 * 60 * 60 * 1000;
   const NETWORK_TIMEOUT = 45 * 1000;
@@ -179,6 +179,7 @@
   }
 
   async function networkJson(url, options = {}) {
+    if (!API_URL) throw new Error('LP360: MAIN_EXEC_URL is empty for ' + window.APP_CONFIG.SITE_KEY);
     const forever = options.forever !== false;
     let attempt = 0;
     while (true) {
