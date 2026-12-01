@@ -54,8 +54,8 @@
     }),
         '9': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbwabWdWDJM3fbyc5E_ap83xmGfgYmS6aU9ktVWNwKgs-Ylv0LJ7-aKrUaNsQzaSdYkt/exec',
-      SEO_TITLE: 'กลุ่มเป้าหมายพิเศษ 14',
-      SEO_DESCRIPTION: 'กลุ่มเป้าหมายพิเศษ 14'
+      SEO_TITLE: 'กลุ่มเป้าหมายพิเศษ14',
+      SEO_DESCRIPTION: 'กลุ่มเป้าหมายพิเศษ14'
     }),
         '10': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbzVwrUCRwgDoCBjrVWziG4tgBsBVD-LLi77bRJrKZ2OLmyd0XXhzVLSeWdCxyZrGAxeNg/exec',
