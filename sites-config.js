@@ -160,6 +160,30 @@
       STUDENT_PROFILE_EXEC_URL: "",
       CACHE_PREFIX: ""
     }),
+        "admin": Object.freeze({
+      SITE_TYPE: 'TAMBOL',
+      SEO_TITLE: "",
+      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: ""
+    }),
+        "literacypromotion1": Object.freeze({
+      SITE_TYPE: 'TAMBOL',
+      SEO_TITLE: "",
+      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: ""
+    }),
+        "literacypromotion2": Object.freeze({
+      SITE_TYPE: 'TAMBOL',
+      SEO_TITLE: "",
+      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: ""
+    }),
     "library": Object.freeze({
       SITE_TYPE: 'LIBRARY',
       SEO_TITLE: "",
