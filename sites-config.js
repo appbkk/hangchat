@@ -13,49 +13,69 @@
   // User 2-25: ใส่ EXEC_URL เมื่อพร้อมใช้งาน; หากว่างจะแสดงข้อความแจ้งให้กำหนดค่า
   const USER_PAGES = Object.freeze({
     '1': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwbMHeqS3cH5Tvx_BwLc3bAQ8bmhwPhImG-UT9Moib937vboK8TvKegzaz4KQi-iBuE/exec',
+      SEO_TITLE: 'ศกร.ระดับตำบลห้างฉัตร',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลห้างฉัตร'
     }),
     '2': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbycPtxfGw5DVm5Q6zh6SnV8Nh00y4H4ZB2n6dFDJ-ZM44PfWilSaWQjLzNpKgEJD6Riww/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycby1sGr8qgr9ryMnk-0fmqoyJKuhMPQTyo0QBKt9c78m28gKIY7dnDsXXA8kd1b4fqF8/exec',
+      SEO_TITLE: 'ศกร.ระดับตำบลหนองหล่ม',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลหนองหล่ม'
+    }),
+    '3': Object.freeze({
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxdNqUiDi_N8GL8W2SfOhtmHcDqaNLXNLIUGtwYhM6sIS5VkNhTIMEzVJ4RKLZJN4fU/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลเมืองยาว',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลเมืองยาว'
     }),
-    '3': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
-    }),
     '4': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbypJxBzEH53teGRI4YE4UQ_u41CpnViL0TUdFIJmuzlwOZxJHOnFrDhIa6_JNO0rNFOfQ/exec',
+      SEO_TITLE: 'ศกร.ระดับตำบลปงยางคก',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลปงยางคก'
     }),
     '5': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbzIb1deACUce6gmOZFaLpwaTY5Ml_7ezss4s9OSxEXP8fsX-iNhdq7jerjJEJMU5pY/exec',
+      SEO_TITLE: 'ศกร.ตำบลเวียงตาล',
+      SEO_DESCRIPTION: 'ศกร.ตำบลเวียงตาล'
     }),
     '6': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxQWVpOW7zzAxwB8BaJGtMt2opsim0dSqPrKQ5fvSVvFYZ0G56RxNF0a1v0SSbcZgW4ww/exec',
+      SEO_TITLE: 'ศกร.ตำบลแม่สัน',
+      SEO_DESCRIPTION: 'ศกร.ตำบลแม่สัน'
     }),
     '7': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwclc3hci3GXoGLquctzSeD1MpwKxITrndks30ubt6EndwkYuy1GMAHYht7tsTdOsp_cg/exec',
+      SEO_TITLE: 'ศกร.ตำบลวอแก้ว',
+      SEO_DESCRIPTION: 'ศกร.ตำบลวอแก้ว'
     }),
     '8': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbyfIJxsSE_q-UkgDtmofKCZHh7woU2-fYoljTuTlmHRXU5rplhWS5EDmvxEM9Lz-xgsyw/exec',
+      SEO_TITLE: 'กลุ่มเป้าหมายพิเศษ ที่ 13',
+      SEO_DESCRIPTION: 'กลุ่มเป้าหมายพิเศษ ที่ 13'
     }),
-    '9': Object.freeze({
-      EXEC_URL: '',
-      SEO_TITLE: '',
-      SEO_DESCRIPTION: ''
+        '9': Object.freeze({
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwabWdWDJM3fbyc5E_ap83xmGfgYmS6aU9ktVWNwKgs-Ylv0LJ7-aKrUaNsQzaSdYkt/exec',
+      SEO_TITLE: 'กลุ่มเป้าหมายพิเศษ14',
+      SEO_DESCRIPTION: 'กลุ่มเป้าหมายพิเศษ14'
+    }),
+        '10': Object.freeze({
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbzVwrUCRwgDoCBjrVWziG4tgBsBVD-LLi77bRJrKZ2OLmyd0XXhzVLSeWdCxyZrGAxeNg/exec',
+      SEO_TITLE: 'ส่งเสริมการรู้หนังสือ',
+      SEO_DESCRIPTION: 'ส่งเสริมการรู้หนังสือ'
+    }),
+        '11': Object.freeze({
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxBtAHhVxne92LmCPzjTlUEX0i-2dgegIhr-YMzY27NP1o9vaIg_xP1AxwtNLSc0PZiNQ/exec',
+      SEO_TITLE: 'ส่งเสริมการเรียนรู้หนังสือ',
+      SEO_DESCRIPTION: 'ส่งเสริมการเรียนรู้หนังสือ'
+    }),
+        '12': Object.freeze({
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxCpcYof3AcajHQaTe4MJq1SHbLz9YiN9ZbFlo3UHRydB_Jn0m5o9thEJbgtaUQYXTW/exec',
+      SEO_TITLE: 'ห้องสมุดประชาชนอำเภอห้างฉัตร',
+      SEO_DESCRIPTION: 'ห้องสมุดประชาชนอำเภอห้างฉัตร'
+    }),
+    '13': Object.freeze({
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbw72rmp7Cq2l6w2xxY5uejDYTOAoXzI7ZH0B2Fvj-28Nc3TkuE6Kxb_zvXSGDq8kRvC/exec',
+      SEO_TITLE: 'แอดมินอำเภอ',
+      SEO_DESCRIPTION: 'แอดมินอำเภอ'
     }),
   });
 
@@ -133,6 +153,30 @@
       CACHE_PREFIX: "LP360:TAMBOL:mueangyao:"
     }),
     "special13": Object.freeze({
+      SITE_TYPE: 'TAMBOL',
+      SEO_TITLE: "",
+      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: ""
+    }),
+        "admin": Object.freeze({
+      SITE_TYPE: 'TAMBOL',
+      SEO_TITLE: "",
+      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: ""
+    }),
+        "literacypromotion1": Object.freeze({
+      SITE_TYPE: 'TAMBOL',
+      SEO_TITLE: "",
+      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: ""
+    }),
+        "literacypromotion2": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
