@@ -82,11 +82,11 @@
   const SITES = Object.freeze({
     "district": Object.freeze({
       SITE_TYPE: 'DISTRICT',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอห้างฉัตร",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอ",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
-      CACHE_PREFIX: ""
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycby8A1IdX0xUkFXZ5WIBQ9bNdALz3TrQvPUpHlTl3tGcnPPkrcCkk9WQUaJeb1EXeuti4A/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbw9ourqT659L5vj24ghnS9JZSDbYVl-b_Z_BrjZZ1hE9aFYa0unSwFVLDqmmJ4GgtbLiw/exec",
+      CACHE_PREFIX: "LP360:TAMBOL:district:"
     }),
     "pongyangkhok": Object.freeze({
       SITE_TYPE: 'TAMBOL',
