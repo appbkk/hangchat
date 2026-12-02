@@ -184,13 +184,12 @@
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbxBtAHhVxne92LmCPzjTlUEX0i-2dgegIhr-YMzY27NP1o9vaIg_xP1AxwtNLSc0PZiNQ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:literacypromotion2:"
     }),
-    "library": Object.freeze({
+    library: Object.freeze({
       SITE_TYPE: 'LIBRARY',
-      SEO_TITLE: "",
-      SEO_DESCRIPTION: "เว็บไซต์ห้องสมุดประชาชน",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
-      CACHE_PREFIX: "LP360:TAMBOL:library:"
+      SEO_TITLE: "ห้องสมุดประชาชนอำเภอห้างฉัตร",
+      SEO_DESCRIPTION: "ห้องสมุดประชาชนอำเภอห้างฉัตร",
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxEpMfKbO7Pk9DsSsSvLGF20oKR4r9DGJ5LYIg9132DRPq7FZmeFJnKpjlwAT03Umk/exec',
+      CACHE_PREFIX: 'LP360:LIBRARY:MAIN:'
     }),
   });
 
