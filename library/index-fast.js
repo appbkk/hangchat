@@ -11,7 +11,7 @@
   // - deduplicate requests
   // - limit parallel Apps Script reads to avoid cold-start congestion
   // - retry transient read failures until the connection succeeds
-  const HOMEFAST_CACHE_KEY = 'homefast-v15-seo-t3t4-20261004';
+  const HOMEFAST_CACHE_KEY = 'homefast-v17:' + encodeURIComponent(API_URL);
   const HOMEFAST_TTL = 5 * 60 * 1000;
   const HOMEFAST_STALE_TTL = 24 * 60 * 60 * 1000;
   const NETWORK_TIMEOUT = 45 * 1000;
@@ -69,7 +69,7 @@
 
     if (root.images) {
       root.images.brandIcon = fastImageUrl(root.images.brandIcon, 320);
-      root.images.heroImage = fastImageUrl(root.images.heroImage, 1800);
+      root.images.heroImage = fastImageUrl(root.images.heroImage, window.innerWidth<=768 ? 960 : 1800);
       if (Array.isArray(root.images.settingMenus)) {
         root.images.settingMenus.forEach(item => { if (item) item.icon = fastImageUrl(item.icon, 320); });
       }
@@ -247,13 +247,13 @@
     if (homeFastPromise) return homeFastPromise;
 
     const fresh = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_TTL);
-    if (fresh) {
+    if (fresh && !window.LP360_PUBLIC_HOME) {
       homeFastPromise = Promise.resolve(optimizeHomeFastPayload(fresh.data));
       return homeFastPromise;
     }
 
     const stale = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_STALE_TTL);
-    if (stale) {
+    if (stale && !window.LP360_PUBLIC_HOME) {
       homeFastPromise = Promise.resolve(optimizeHomeFastPayload(stale.data));
       refreshHomeFastInBackground();
       return homeFastPromise;
@@ -344,16 +344,11 @@
       const runOnce = () => {
         if (started) return;
         started = true;
-        Promise.resolve().then(callback).catch(error => console.warn('lazy section:', error));
+        Promise.race([getHomeFast().catch(()=>null),sleep(3000)])
+          .then(callback).catch(error => console.warn('lazy section:', error));
       };
 
       if (!('IntersectionObserver' in window)) {
-        runOnce();
-        return;
-      }
-
-      const rect = element.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 700) {
         runOnce();
         return;
       }
@@ -378,12 +373,13 @@
     [window.sessionStorage, window.localStorage].forEach(storage => {
       try {
         Object.keys(storage).forEach(key => {
-          if (!key.startsWith('LP360:LIBRARY:SITE_FAST:')) return;
+          if (!key.startsWith(window.LP360_STORAGE_KEY ? window.LP360_STORAGE_KEY('LP360:LIBRARY:SITE_FAST:') : 'LP360:LIBRARY:SITE_FAST:')) return;
           if (!prefix || key.includes(prefix)) storage.removeItem(key);
         });
       } catch (_) {}
     });
     homeFastPromise = null;
+    if(!prefix || prefix.includes('homefast')) window.__SITE_HOMEFAST_PREFETCH = null;
   }
 
   window.SiteFast = {
@@ -518,11 +514,15 @@ function finishHeroOverlayProgress(overlay, imageUrl) {
   setTimeout(() => { state.wrap.hidden = true; }, 420);
 }
 
-async function loadWebsiteImages() {
+async function loadWebsiteImages(snapshot = null) {
+  if (!snapshot && window.LP360_PUBLIC_HOME?.images) {
+    const publicImages = window.LP360_PUBLIC_HOME.images;
+    await loadWebsiteImages(publicImages);
+  }
   try {
     let result;
 
-    if (window.SiteFast) {
+    if (snapshot) { result = Object.assign({ success: true }, snapshot); } else if (window.SiteFast) {
       result = Object.assign({ success: true }, await window.SiteFast.homePart('images'));
     } else {
       const response = await fetch(IMAGE_API_URL, { method: 'GET', cache: 'default' });
@@ -566,6 +566,16 @@ async function loadWebsiteImages() {
     const heroTitleLine2 =
       String(images.heroTitle2 || '').trim();
 
+    if (!snapshot && window.LP360_PUBLIC_HOME) {
+      if (!brandIconUrl) document.querySelectorAll('[data-website-brand-icon]').forEach(el=>{el.style.removeProperty('background-image');});
+      if (!brandName) document.querySelectorAll('[data-website-brand-name]').forEach(el=>{el.textContent=window.APP_CONFIG.SEO_TITLE||'';});
+      if (!heroOverlayUrl) {
+        window.__SITE_HERO_FAST_URL='';
+        document.getElementById('websiteHeroOverlay')?.style.removeProperty('background-image');
+      }
+      if (!heroTitleLine1 && document.getElementById('heroTitleLine1')) document.getElementById('heroTitleLine1').textContent='';
+      if (!heroTitleLine2 && document.getElementById('heroTitleLine2')) document.getElementById('heroTitleLine2').textContent='';
+    }
     if (brandIconUrl) {
       document
         .querySelectorAll('[data-website-brand-icon]')
@@ -590,12 +600,12 @@ async function loadWebsiteImages() {
       if (!window.__LP360_SEO_TITLE) document.title = brandName;
     }
 
-if (heroOverlayUrl) {
+if (heroOverlayUrl && !snapshot) {
   const overlay = document.getElementById('websiteHeroOverlay');
 
   if (overlay) {
     const heroFastUrl = window.SiteFast?.imageUrl
-      ? window.SiteFast.imageUrl(heroOverlayUrl, 1800)
+      ? window.SiteFast.imageUrl(heroOverlayUrl, window.innerWidth<=768 ? 960 : 1800)
       : heroOverlayUrl;
     const heroImage = new Image();
     heroImage.fetchPriority = 'high';
@@ -604,6 +614,7 @@ if (heroOverlayUrl) {
     showHeroOverlayProgress(overlay, heroFastUrl);
 
     heroImage.onload = () => {
+      if (window.__SITE_HERO_FAST_URL !== heroFastUrl) return;
       overlay.style.backgroundImage =
         `linear-gradient(
           90deg,
@@ -626,6 +637,7 @@ if (heroOverlayUrl) {
       finishHeroOverlayProgress(overlay, heroFastUrl);
     };
 
+    window.__SITE_HERO_FAST_URL = heroFastUrl;
     heroImage.src = heroFastUrl;
   }
 }
@@ -858,7 +870,9 @@ function renderSettingMenus(items) {
     };
   }
 
-  async function loadNews(forceFresh = false) {
+  async function loadNews(forceFresh = false, snapshot = null) {
+    if (!snapshot && !forceFresh && window.LP360_PUBLIC_HOME?.news) await loadNews(false, window.LP360_PUBLIC_HOME.news);
+
     const slider = document.getElementById('newsSlider');
     const slidesBox = document.getElementById('newsSlides');
     if (!slider || !slidesBox) return;
@@ -868,7 +882,7 @@ function renderSettingMenus(items) {
 
       // หลังผู้ดูแลสลับแหล่งข่าว ต้องอ่าน ?mode=news สดโดยตรง
       // เพื่อไม่ให้ homefast/prefetch ชุดที่โหลดก่อนหน้าเอาข่าวเก่ากลับมาแสดง
-      if (forceFresh) {
+      if (snapshot) { result = Object.assign({ success: true }, snapshot); } else if (forceFresh) {
         const freshUrl = NEWS_API_URL + (NEWS_API_URL.includes('?') ? '&' : '?') + '_=' + Date.now();
         const response = await fetch(freshUrl, { cache: 'no-store', credentials: 'omit' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -895,6 +909,7 @@ function renderSettingMenus(items) {
       ).toLowerCase();
 
       if (!newsSlides.length) {
+        stopNewsAutoSlide(); slidesBox.innerHTML = ''; const dots=document.getElementById('newsDots'); if(dots)dots.innerHTML='';
         slider.classList.add('is-empty');
         return;
       }
@@ -914,6 +929,7 @@ function renderSettingMenus(items) {
       startNewsAutoSlide();
 
     } catch (error) {
+      if (!snapshot && window.LP360_PUBLIC_HOME?.news && newsSlides.length) return;
       slidesBox.innerHTML =
         `<div class="news-loading">โหลดข่าวสารไม่สำเร็จ: ${escapeHtml(error.message)}</div>`;
     }
@@ -1302,6 +1318,13 @@ async function openNewsPopup(item) {
   }
 
   async function loadSiteContent() {
+    const publicHero=window.LP360_PUBLIC_HOME?.about?.hero;
+    if(publicHero){
+      setOptionalText('heroKickerText',publicHero.kicker);
+      setOptionalText('heroTitleText',publicHero.title);
+      setOptionalText('heroDescriptionText',publicHero.description);
+      window.LP360HeroProgress?.titleReady();
+    }
     try {
       let result;
 
@@ -2816,6 +2839,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
 
   async function loadBossPopup() {
+    if (window.LP360_PUBLIC_HOME?.boss && !document.getElementById('bossTrack')) renderLegacyBoss(normalizeBoss({boss:window.LP360_PUBLIC_HOME.boss}));
     try {
       let result;
       if (window.SiteFast) {
@@ -3632,7 +3656,9 @@ if (!fullname || !phone) {
     if (!grid) return;
     grid.innerHTML='กำลังโหลด...';
     try {
-      activities = await callApi('getActivities', {}, 'GET') || [];
+      activities = window.SiteFast
+        ? (await window.SiteFast.fetchMode('learning',{action:'getActivities'},{key:'learning-activities-v1',ttl:120000})).data || []
+        : await callApi('getActivities', {}, 'GET') || [];
       renderActivities(getFilteredActivitiesByTarget());
     } catch(err) { grid.innerHTML=`<div class="learning-list-item">โหลดกิจกรรมไม่สำเร็จ: ${escapeHtml(err.message)}</div>`; }
   }
@@ -3652,7 +3678,7 @@ function renderActivities(list) {
         <img
           src="${escapeHtml(a.image1 || 'https://placehold.co/600x400?text=Activity')}"
           alt="${escapeHtml(a.title || 'กิจกรรม')}"
-          class="learning-card-image"
+          class="learning-card-image" loading="lazy" decoding="async"
           role="button"
           tabindex="0"
           title="คลิกเพื่อดูรายละเอียด"
@@ -4152,7 +4178,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.error('updateTop error:', error);
   }
 
-  loadActivities();
+  if(window.SiteFast && $('activityGrid')) window.SiteFast.whenNear('learningBaseModule',loadActivities);
+  else loadActivities();
 });
 })();
 
